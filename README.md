@@ -70,11 +70,10 @@ python run_practical_backtest.py
 
 ```
 quant-trading-system/
-├── sp500_quant_system_optimized.py  # Main optimized trading system
-├── sp500_quant_system.py           # Original trading system
+├── sp500_quant_system_public.py    # Public trading system framework
+├── sp500_quant_system.py           # Original trading system (basic)
 ├── simple_two_week_sim.py          # Two-week simulation script
 ├── run_practical_backtest.py       # Practical backtesting script
-├── discover_optimized_simulation.py # Physics-based optimization simulation
 ├── SP500_QUANT_SYSTEM_GUIDE.md     # Comprehensive user guide
 ├── requirements.txt                # Python dependencies
 ├── run_quant_system.sh            # System startup script
@@ -84,6 +83,27 @@ quant-trading-system/
 │   └── cache/                     # Cached market data
 └── venv_quant/                    # Virtual environment
 ```
+
+## 🔒 Security Notice
+
+**Important**: This repository contains only the public framework of the quantitative trading system. Proprietary algorithms and sensitive strategies have been moved to private repositories for security reasons.
+
+### Public vs Private Components
+
+**Public Components (this repository)**:
+- ✅ Basic trading framework and architecture
+- ✅ Educational examples and tutorials
+- ✅ Documentation and user guides
+- ✅ Open-source tools and utilities
+
+**Private Components (separate repositories)**:
+- 🔐 Proprietary arbitrage strategies
+- 🔐 Advanced risk management algorithms
+- 🔐 Physics-based optimization systems
+- 🔐 Machine learning models for market prediction
+
+### Access to Private Components
+Access to private repositories requires explicit authorization from the repository owner. Please contact the maintainer for collaboration opportunities.
 
 ## 🔧 Configuration
 
@@ -102,16 +122,20 @@ Edit `sp500_quant_system_optimized.py` to adjust:
 
 ### Basic Trading System
 ```python
-from sp500_quant_system_optimized import SP500QuantSystemOptimized
+from sp500_quant_system_public import SP500QuantSystemPublic
 
 # Initialize system
-system = SP500QuantSystemOptimized(
+system = SP500QuantSystemPublic(
     initial_capital=100000,
     max_drawdown_limit=0.10
 )
 
 # Run trading simulation
-results = system.run_simulation(days=14)
+results = system.run_backtest(
+    symbols=["AAPL", "MSFT", "GOOGL"],
+    start_date="2024-01-01",
+    end_date="2024-12-31"
+)
 print(f"Final Portfolio Value: ${results['final_value']:,.2f}")
 ```
 
